@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TurboWarp with Virtual Keyboard</title>
+  <style>
+    body {
+      background: #282828;
+      font-family: 'Segoe UI', SegoeUI, Arial, sans-serif;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      position: relative;
+      width: 512px; /* Player width */
+      margin: 32px auto 0 auto;
+    }
+    iframe {
+      display: block;
+      border: 5px solid #444;
+      border-radius: 14px;
+    }
+
+    .keyboard {
+      margin-top: 12px;
+      user-select: none;
+      background: #191919ee;
+      padding: 12px 8px 8px 8px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px #000a;
+      width: 512px;
+    }
+    .key-row {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0;
+    }
+    .key {
+      width: 38px;
+      height: 42px;
+      margin: 0 3px;
+      background: linear-gradient(180deg, #3a3a3a 85%, #666 100%);
+      border: 1px solid #444;
+      border-radius: 6px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #eee;
+      box-shadow: 0 2px 4px #0006 inset;
+      outline: none;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .key:active, .key:focus-visible {
+      background: #6684ff;
+      color: #fff;
+    }
+    .key.wide {
+      width: 72px;
+    }
+    .key.space {
+      width: 200px;
+    }
+    @media (max-width: 540px) {
+      .container, .keyboard { width: 99vw; }
+      iframe { width: 99vw; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>TurboWarp with Virtual Keyboard</h1>
+  <div class="container">
+    <iframe
+      id="tw-frame"
+      src="https://turbowarp.org/PROJECT_ID/embed?fps=60&turbo=false&fullscreen=false"
+      width="512"
+      height="402"
+      allow="autoplay"
+    ></iframe>
+    <div class="keyboard" id="vkeyboard">
+      <!-- Row 1 -->
+      <div class="key-row">
+        <button class="key" data-key="Q">Q</button>
+        <button class="key" data-key="W">W</button>
+        <button class="key" data-key="E">E</button>
+        <button class="key" data-key="R">R</button>
+        <button class="key" data-key="T">T</button>
+        <button class="key" data-key="Y">Y</button>
+        <button class="key" data-key="U">U</button>
+        <button class="key" data-key="I">I</button>
+        <button class="key" data-key="O">O</button>
+        <button class="key" data-key="P">P</button>
+      </div>
+      <!-- Row 2 -->
+      <div class="key-row">
+        <button class="key" data-key="A">A</button>
+        <button class="key" data-key="S">S</button>
+        <button class="key" data-key="D">D</button>
+        <button class="key" data-key="F">F</button>
+        <button class="key" data-key="G">G</button>
+        <button class="key" data-key="H">H</button>
+        <button class="key" data-key="J">J</button>
+        <button class="key" data-key="K">K</button>
+        <button class="key" data-key="L">L</button>
+      </div>
+      <!-- Row 3 -->
+      <div class="key-row">
+        <button class="key wide" data-key="Backspace">&#9003; Backspace</button>
+        <button class="key" data-key="Z">Z</button>
+        <button class="key" data-key="X">X</button>
+        <button class="key" data-key="C">C</button>
+        <button class="key" data-key="V">V</button>
+        <button class="key" data-key="B">B</button>
+        <button class="key" data-key="N">N</button>
+        <button class="key" data-key="M">M</button>
+        <button class="key wide" data-key="Enter">Enter ⏎</button>
+      </div>
+      <!-- Row 4: Numbers -->
+      <div class="key-row">
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key" data-key="0">0</button>
+      </div>
+      <!-- Row 5: Symbols and space -->
+      <div class="key-row">
+        <button class="key" data-key=".">.</button>
+        <button class="key" data-key=",">,</button>
+        <button class="key" data-key="?">?</button>
+        <button class="key" data-key="!">!</button>
+        <button class="key space" data-key=" ">&nbsp;Space&nbsp;</button>
+        <button class="key" data-key="'">'</button>
+        <button class="key" data-key=":">:</button>
+        <button class="key" data-key=";">;</button>
+        <button class="key" data-key="-">-</button>
+        <button class="key" data-key="_">_</button>
+      </div>
+    </div>
+  </div>
+  <p style="color:#aaa;margin-top:20px;font-size:0.95em">
+    <strong>Instructions:</strong> Replace <code>PROJECT_ID</code> in the iframe above with your Scratch project ID.<br>
+    When a project asks a question, click buttons on the virtual keyboard to type answers.
+  </p>
+  <script>
+    // Replace 'PROJECT_ID' with your Scratch project ID
+    document.getElementById('tw-frame').src =
+      document.getElementById('tw-frame').src.replace('PROJECT_ID', '411821870'); // Example project (replace as needed)
+    // --- Virtual Keyboard logic
+    function typeToAnswerInput(char, action = null) {
+      const iframe = document.getElementById('tw-frame');
+      try {
+        // Access the DOM inside the TurboWarp iframe
+        const innerDoc = iframe.contentDocument || iframe.contentWindow.document;
+        // The answer input has class .ask-box-input in TurboWarp
+        const answerInput = innerDoc.querySelector('.ask-box-input');
+        if (!answerInput) return;
+        answerInput.focus();
+        let value = answerInput.value || "";
+        if (action === "Backspace") {
+          answerInput.value = value.slice(0, -1);
+        } else if (action === "Enter") {
+          // Submit the answer! (simulate Enter key)
+          answerInput.form && answerInput.form.dispatchEvent(new Event('submit', { bubbles: true }));
+          // Or try this, if supported:
+          answerInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        } else if (char) {
+          answerInput.value += char;
+        }
+      } catch (e) {
+        // Likely cross-origin (shouldn't happen on direct TurboWarp domain; but won't work on the default Scratch embed)
+      }
+    }
+
+    document.getElementById('vkeyboard').addEventListener('click', function(e) {
+      if (!e.target.classList.contains('key')) return;
+      const key = e.target.getAttribute('data-key');
+      if (key === "Backspace") {
+        typeToAnswerInput(null, "Backspace");
+      } else if (key === "Enter") {
+        typeToAnswerInput(null, "Enter");
+      } else {
+        typeToAnswerInput(key, null);
+      }
+    });
+  </script>
+</body>
+</html>
